@@ -1,5 +1,8 @@
 #include <Adafruit_NeoPixel.h>
-#define BUT_UP 2
+#define BUT_LEFT 8
+#define BUT_UP 9
+#define BUT_RIGHT 10
+#define BUT_DOWN 11
 #define LED_PIN 6
 #define LED_COUNT 272
 #define BRIGHTNESS 50  // niedrig halten, 272 LEDs auf voller Helligkeit ziehen viel Strom
@@ -199,7 +202,10 @@ void setup() {
   strip.begin();
   strip.setBrightness(BRIGHTNESS);
   randomSeed(analogRead(A0));
+  pinMode(BUT_LEFT, INPUT_PULLUP);
   pinMode(BUT_UP, INPUT_PULLUP);
+  pinMode(BUT_RIGHT, INPUT_PULLUP);
+  pinMode(BUT_DOWN, INPUT_PULLUP);
   startGame();
 }
 
