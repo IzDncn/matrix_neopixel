@@ -14,7 +14,7 @@
 
 Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
 
-const uint16_t STEP_INTERVAL = 250;
+const uint16_t STEP_INTERVAL = 100;
 const uint16_t END_SCREEN_DURATION = 1200;
 
 enum Direction : uint8_t { UP, RIGHT, DOWN, LEFT };
