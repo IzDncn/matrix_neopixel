@@ -1,0 +1,71 @@
+# LED-Matrix mit Snake
+
+In diesem Projekt nutzen wir eine LED-Matrix aus einem langen LED-Band. Das Band verläuft zeilenweise hin und her, sodass eine Fläche entsteht. Über Koordinaten können wir die LEDs einzeln ansteuern und darauf Spiele und Animationen darstellen.
+
+Als erstes Spiel haben wir Snake umgesetzt. Das Projekt soll nach und nach erweitert werden.
+
+## Inhaltsverzeichnis
+
+- [Aktueller Stand](#aktueller-stand)
+- [Aufbau und Anschlüsse](#aufbau-und-anschlüsse)
+- [Matrix ansteuern](#matrix-ansteuern)
+- [Snake starten](#snake-starten)
+- [Inhalt des Repositories](#inhalt-des-repositories)
+- [Geplante Erweiterungen](#geplante-erweiterungen)
+
+## Aktueller Stand
+
+- Die Matrix besteht im Sketch aus **17 × 16 LEDs**, also insgesamt **272 LEDs**.
+- Die LEDs werden über die Bibliothek **Adafruit NeoPixel** angesteuert.
+- Eine Mapping-Funktion übersetzt die Koordinaten einer LED in ihre Position auf dem LED-Band.
+- Snake lässt sich mit vier Tastern steuern. Die Schlange wächst, wenn sie Futter einsammelt. Bei einer Kollision mit dem Rand oder sich selbst endet das Spiel und startet nach einer kurzen Anzeige neu.
+
+## Aufbau und Anschlüsse
+
+Die folgenden Angaben beziehen sich auf den [Snake-Sketch](snake_final_0611/snake_final/snake_final.ino):
+
+| Anschluss | Pin |
+|---|---:|
+| Datenleitung des LED-Bands | 6 |
+| Taster links | 8 |
+| Taster oben | 9 |
+| Taster rechts | 10 |
+| Taster unten | 11 |
+
+Die Taster werden jeweils zwischen dem angegebenen Pin und GND angeschlossen. Der Sketch verwendet die internen Pull-up-Widerstände; beim Drücken wird der Eingang auf LOW gezogen.
+
+**Stromversorgung:** 272 LEDs können bei hoher Helligkeit viel Strom benötigen. Die Stromversorgung muss für das verwendete LED-Band und die gewünschte Helligkeit ausgelegt sein. Dabei müssen LED-Band und Controller eine gemeinsame Masse (GND) haben. Die Helligkeit ist im Snake-Sketch über `BRIGHTNESS` einstellbar.
+
+## Matrix ansteuern
+
+Das LED-Band verläuft abwechselnd in entgegengesetzte Richtungen. Die Funktion `XY(x, y)` berücksichtigt diesen Verlauf und berechnet aus einer Koordinate den passenden LED-Index. Der Ursprung `(0, 0)` liegt in der aktuellen Konfiguration oben links.
+
+Mit `setPixelXY(x, y, color)` lässt sich eine einzelne LED setzen. Mit `strip.show()` werden die Änderungen anschließend auf dem Band angezeigt:
+
+```cpp
+setPixelXY(0, 0, strip.Color(255, 255, 255));
+strip.show();
+```
+
+Dieses Beispiel schaltet die LED oben links auf Weiß. Breite, Höhe, Laufrichtung und Ursprung lassen sich über die `MATRIX_`-Einstellungen im jeweiligen Sketch anpassen.
+
+## Snake starten
+
+1. Die Arduino IDE und über die Bibliotheksverwaltung die Bibliothek **Adafruit NeoPixel** installieren.
+2. Die Matrix und die vier Taster passend zu den Anschlüssen oben verbinden.
+3. [snake_final.ino](snake_final_0611/snake_final/snake_final.ino) in der Arduino IDE öffnen.
+4. Das verwendete Board und den zugehörigen Port auswählen und den Sketch hochladen.
+5. Die Schlange mit den vier Tastern steuern und Futter einsammeln.
+
+## Inhalt des Repositories
+
+- [`snake_final_0611/snake_final/`](snake_final_0611/snake_final/) – Snake-Spiel.
+- [`mapping/`](mapping/) und [`mapping_template/`](mapping_template/) – einfache Beispiele für das Ansteuern einzelner LEDs über Koordinaten.
+- [`clear_all/`](clear_all/) – Sketch zum Ausschalten der LEDs.
+- Die Ordner mit Datum enthalten frühere Entwicklungsstände und Versuche.
+
+## Geplante Erweiterungen
+
+- Ein 3D-gedrucktes Gehäuse für die vier Taster und ein kleines Touch-Display.
+- Ein Menü und Nachrichten auf dem Touch-Display.
+- Weitere Spiele und Animationen für die Matrix.
