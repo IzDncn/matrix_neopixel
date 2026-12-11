@@ -22,6 +22,12 @@ Als erstes Spiel haben wir Snake umgesetzt. Das Projekt soll nach und nach erwei
 
 ## Aufbau und Anschlüsse
 
+### Schaltplan (Stand 11.12.26)
+
+Der Schaltplan zeigt den **Arbeitsstand vom 11.12.26** und zeigt den aktuellen Aufbau. Weitere Anbauten sollen folgen und werden mit neuen Schaltplänen verdeutlicht.
+
+![Schaltplan Stand 11.12.26](img/schaltplan_11-12.png)
+
 Die folgenden Angaben beziehen sich auf den [Snake-Sketch](snake_final_0611/snake_final/snake_final.ino):
 
 | Anschluss | Pin |
