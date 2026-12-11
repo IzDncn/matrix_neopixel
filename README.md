@@ -28,7 +28,7 @@ Der Schaltplan zeigt den **Arbeitsstand vom 11.12.26** und zeigt den aktuellen A
 
 ![Schaltplan Stand 11.12.26](img/schaltplan_11-12.png)
 
-Die folgenden Angaben beziehen sich auf den [Snake-Sketch](snake_final_0611/snake_final/snake_final.ino):
+Die folgenden Angaben beziehen sich auf den [Snake-Sketch](sketches/snake/snake.ino):
 
 | Anschluss | Pin |
 |---|---:|
@@ -59,16 +59,27 @@ Dieses Beispiel schaltet die LED oben links auf Weiß. Breite, Höhe, Laufrichtu
 
 1. Die Arduino IDE und über die Bibliotheksverwaltung die Bibliothek **Adafruit NeoPixel** installieren.
 2. Die Matrix und die vier Taster passend zu den Anschlüssen oben verbinden.
-3. [snake_final.ino](snake_final_0611/snake_final/snake_final.ino) in der Arduino IDE öffnen.
+3. [snake.ino](sketches/snake/snake.ino) in der Arduino IDE öffnen.
 4. Das verwendete Board und den zugehörigen Port auswählen und den Sketch hochladen.
 5. Die Schlange mit den vier Tastern steuern und Futter einsammeln.
 
 ## Inhalt des Repositories
 
-- [`snake_final_0611/snake_final/`](snake_final_0611/snake_final/) – Snake-Spiel.
-- [`mapping/`](mapping/) und [`mapping_template/`](mapping_template/) – einfache Beispiele für das Ansteuern einzelner LEDs über Koordinaten.
-- [`clear_all/`](clear_all/) – Sketch zum Ausschalten der LEDs.
-- Die Ordner mit Datum enthalten frühere Entwicklungsstände und Versuche.
+```text
+matrix_neopixel/
+├── README.md
+├── img/                      Schaltpläne und Bilder
+├── sketches/                 Aktuelle Sketches, je Ordner ein Sketch
+│   ├── snake/                Snake-Spiel (Hauptprojekt)
+│   ├── mapping/              Einzelne LEDs über Koordinaten ansteuern
+│   └── clear_all/            LEDs ausschalten
+└── archiv/                   Frühere Entwicklungsstände, Datum als JJJJ_MM_TT
+```
+
+- [`sketches/snake/`](sketches/snake/) – Snake-Spiel.
+- [`sketches/mapping/`](sketches/mapping/) – einfaches Beispiel für das Ansteuern einzelner LEDs über Koordinaten.
+- [`sketches/clear_all/`](sketches/clear_all/) – Sketch zum Ausschalten der LEDs.
+- [`archiv/`](archiv/) – Frühere Entwicklungsstände und Versuche, sortiert nach Datum.
 
 ## Geplante Erweiterungen
 
